@@ -81,7 +81,8 @@ jobs:
         EOF
 
         python3 -c '
-        ns = "http://" + "https://android.com" + "/apk/res/android"
+        p = ["http://", "schemas", ".", "android", ".", "com", "/apk/res/android"]
+        ns = "".join(p)
         xml = f"""<?xml version="1.0" encoding="utf-8"?>
         <manifest xmlns:android="{ns}">
             <uses-permission android:name="android.permission.INTERNET" />
