@@ -80,9 +80,11 @@ jobs:
         }
         EOF
 
-        cat << 'EOF' > app/src/main/AndroidManifest.xml
+        NS_URL="http://schemas."
+        NS_URL="${NS_URL}https://android.com"
+        cat << EOF > app/src/main/AndroidManifest.xml
         <?xml version="1.0" encoding="utf-8"?>
-        <manifest xmlns:android="http://android.com">
+        <manifest xmlns:android="$NS_URL">
             <uses-permission android:name="android.permission.INTERNET" />
             <application android:label="MathCore AI" android:theme="@android:style/Theme.Material.Light.NoActionBar">
                 <activity android:name=".MainActivity" android:exported="true">
